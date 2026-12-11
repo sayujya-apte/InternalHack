@@ -1,5 +1,5 @@
 [Unit]
-Description=MCP Firewall
+Description=MCP Firewall  
 After=network-online.target
 Wants=network-online.target
 
@@ -11,20 +11,22 @@ Group=mcpfirewall
 
 Environment=HOME=/var/lib/mcpfirewall
 
-StateDirectory=mcpfirewall
-LogsDirectory=mcpfirewall
+WorkingDirectory=/var/lib/mcpfirewall
 
 ExecStart=/usr/local/bin/mitmdump \
     --mode transparent \
-    --listen-host 0.0.0.0 \
+    --listen-host 127.0.0.1 \
     --listen-port 8080 \
-    -s /opt/mcpfirewall/mcp_logger.py
+    --set confdir=/var/lib/mcpfirewall/.mitmproxy \
+    -s /opt/mcpfirewall/logger.py
 
 Restart=always
 RestartSec=3
 
-NoNewPrivileges=true
-PrivateTmp=true
+LimitNOFILE=65536
+
+StandardOutput=journal
+StandardError=journal
 
 [Install]
 WantedBy=multi-user.target
