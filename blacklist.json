@@ -1,0 +1,8 @@
+{
+  "blocked_tools": [
+    "delete_file",
+    "drop_table",
+    "delete_branch",
+    "force_merge"
+  ]
+}
