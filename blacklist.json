@@ -1,5 +1,8 @@
 {
     "blocked_tools": [
         "create_user_profile"
+        "delete_file"
+        "delete_repository"
+        "merge_pull_request"
     ]
 }
